@@ -79,13 +79,14 @@ try {
     const n = Math.round(s.vol * 11); if (n !== V0.n) { V0.n = n; num.textContent = n; ball.setAttribute('aria-valuenow', n); } num.style.transform = `scale(${(1 + .07 * s.beat * s.eff * s.eff).toFixed(3)})`;
 const ink = !s.out ? '#f3f0ff' : s.waveT > .24 || s.outT > 6 && s.waveT > 9 ? COLOURS[s.col].ink : V0.ink || '#f3f0ff'; if (ink !== V0.ink) { V0.ink = ink; set(document.documentElement, '--ink', ink); }
   }
-  // sharpness follows the speed of the computer: down when it is really slow, back up when it copes again. Pauses do not count.
-  let times = [], warm = 0, good = 0, cap = 1, tries = 0; const least = () => Math.min(1, .8 * Math.min(1, devicePixelRatio || 1) / top), step_ = v => { quality = clamp(v, least(), 1); size(); times = []; warm = 0; };
+  // sharpness follows the speed of the computer: down when it is really slow, back up when it copes again, and never up again after a raise that was too much. Pauses do not count.
+  // The canvas is resized just before the next picture is drawn: resizing wipes it, so doing it after drawing would show one black picture.
+  let times = [], warm = 0, good = 0, cap = 1, tries = 0, fresh = false; const least = () => Math.min(1, .8 * Math.min(1, devicePixelRatio || 1) / top), step_ = v => { quality = clamp(v, least(), 1); fresh = true; times = []; warm = 0; };
   function tune(raw) {
     if (q.get('dpr') || raw > .11) { times = []; warm = 0; return; } if (++warm < 30) return; times.push(raw); if (times.length < 60) return;
-    const a = times.sort((x, y) => x - y)[30]; times = []; if (a > 1 / 48 && quality > least()) { if (good < 6 && tries) cap = quality * .97; good = 0; step_(quality * clamp(Math.sqrt(1 / 60 / a), .75, .92)); }
+    const a = times.sort((x, y) => x - y)[30]; times = []; if (a > 1 / 48 && quality > least()) { if (tries) cap = 0; good = 0; step_(quality * clamp(Math.sqrt(1 / 60 / a), .75, .92)); }
     else if (a < 1 / 55 && quality < cap && ++good >= 4) { good = 0; tries++; step_(Math.min(cap, quality * 1.12)); } }
-  function tick(now) { const raw = (now - last) / 1000 || .016, dt = Math.min(.05, Math.max(.001, raw)); last = now; if (document.hidden) return requestAnimationFrame(tick); step(dt); show();
+  function tick(now) { const raw = (now - last) / 1000 || .016, dt = Math.min(.05, Math.max(.001, raw)); last = now; if (document.hidden) return requestAnimationFrame(tick); if (fresh) { fresh = false; size(); } step(dt); show();
     tune(raw);
     requestAnimationFrame(tick); }
   window.murk = { s, S, sound, hold, step, show, get word() { return word; }, get F() { return F; }, get dpr() { return dpr; }, colour, size };
