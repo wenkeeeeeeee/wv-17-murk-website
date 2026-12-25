@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MURK. A speaker full of liquid magnet</title>
+<meta name="description" content="A glass speaker full of black liquid magnet. Turn it up and it gets out.">
+<meta name="theme-color" content="#07031a">
+<link rel="canonical" href="https://wv-17-murk.vercel.app/">
+<meta property="og:url" content="https://wv-17-murk.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MURK. A speaker full of liquid magnet">
+<meta property="og:description" content="Turn it up and it gets out.">
+<meta property="og:image" content="https://wv-17-murk.vercel.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238f6bf2'/%3E%3Cpath d='M16 3l3 6 6-3-2 7 7 3-7 3 2 7-6-3-3 6-3-6-6 3 2-7-7-3 7-3-2-7 6 3z' fill='%230b0a0a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="room" aria-label="The word LOUD on the floor of a dark room. The O is a glass speaker with black liquid floating in it."></canvas>
+<header><a class="mark" href="#top">MURK</a><nav><a href="#inside">Inside</a><label class="song" tabindex="0" role="button"><span>Play your song</span><input type="file" accept="audio/*" tabindex="-1"></label><button id="mute" type="button" aria-pressed="false">Sound on</button></nav></header>
+<main>
+<section id="top" aria-label="The speaker">
+<h1 class="hide">LOUD. The MURK speaker</h1>
+<p class="say">A speaker full of liquid magnet. Turn it up and it gets out.</p>
+<div class="dots" role="group" aria-label="Colour of the light"></div>
+<div class="vol" aria-hidden="true"><span>Volume</span><b>1</b></div>
+</section>
+<section id="inside" aria-label="What is inside">
+<div class="in">
+<h2>The whole trick is one magnet.</h2>
+<ul>
+<li class="on"><button type="button" data-part="0">Glass dome</button><p>Thick enough to bend the light. Not strong enough to hold it in.</p></li>
+<li><button type="button" data-part="1">Liquid magnet</button><p>Black oil full of magnetic dust. Every kick drum pulls it into spikes.</p></li>
+<li><button type="button" data-part="2">Seven rings of light</button><p>They pulse with the music, and the whole room pulses with them.</p></li>
+<li><button type="button" data-part="3">Steel ball</button><p>Roll it round the rim. It is the only control there is.</p></li>
+</ul>
+</div>
+<footer><p>MURK is a made-up speaker on a real website. The 3D and the music are both made in code.</p><a href="#top">Turn it up again</a></footer>
+</section>
+</main>
+<div id="ball" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="11" aria-valuenow="1"><i></i><em>Drag the ball</em></div>
+<noscript><p class="none">The speaker needs JavaScript to play.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
